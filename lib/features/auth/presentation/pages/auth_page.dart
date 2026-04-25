@@ -25,44 +25,41 @@ class _AuthPageState extends State<AuthPage> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => getIt<AuthBloc>(),
-      child: Scaffold(
-        body: SafeArea(
-          child: SingleChildScrollView(
-            child: Container(
-              width: double.infinity,
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Gap.h24,
-                  Image.asset(ImagesPaths.koton, width: 171.w, height: 50.h),
-                  Gap.h(29),
-                  AuthSegmentedControl(
-                    isLoginSelected: isLoginSelected,
-                    onChanged: (value) {
-                      setState(() {
-                        isLoginSelected = value;
-                      });
-                    },
-                  ),
-                  Gap.h24,
-                  SizedBox(
-                    width: double.infinity,
-                    child: Text(
-                      "Welcome to the Koton loyalty system!",
-                      style: AppTextThemes.notoSans.bodyLarge?.withColor(
-                        AppColors.mutedForeground,
-                      ),
+    return Scaffold(
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Container(
+            width: double.infinity,
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Gap.h24,
+                Image.asset(ImagesPaths.koton, width: 171.w, height: 50.h),
+                Gap.h(29),
+                AuthSegmentedControl(
+                  isLoginSelected: isLoginSelected,
+                  onChanged: (value) {
+                    setState(() {
+                      isLoginSelected = value;
+                    });
+                  },
+                ),
+                Gap.h24,
+                SizedBox(
+                  width: double.infinity,
+                  child: Text(
+                    "Welcome to the Koton loyalty system!",
+                    style: AppTextThemes.notoSans.bodyLarge?.withColor(
+                      AppColors.mutedForeground,
                     ),
                   ),
-                  if (isLoginSelected)
-                    LoginForm(),
-                  if (!isLoginSelected)
-                    SignUpForm()
-                ],
-              ),
+                ),
+                IndexedStack(
+                  index: isLoginSelected ? 0 : 1,
+                  children: const [LoginForm(), SignUpForm()],
+                ),
+              ],
             ),
           ),
         ),

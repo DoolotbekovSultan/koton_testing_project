@@ -11,27 +11,26 @@ enum AppButtonVariant {
         backgroundLayers: [
           ButtonLayer(AppColors.basePrimary),
         ],
-        foregroundColor: Colors.white,
+        foregroundColor: AppColors.background1,
       ),
       hover: ButtonStateStyle(
         backgroundLayers: [
           ButtonLayer(AppColors.basePrimary),
         ],
-        foregroundColor: Colors.white,
+        foregroundColor: AppColors.background1,
       ),
       loading: ButtonStateStyle(
         backgroundLayers: [
           ButtonLayer(AppColors.basePrimary),
           ButtonLayer(Color(0x1AFFFFFF)), // белый 10%
         ],
-        foregroundColor: Colors.white,
+        foregroundColor: AppColors.background1
       ),
       disabled: ButtonStateStyle(
         backgroundLayers: [
-          ButtonLayer(AppColors.basePrimary),
-          ButtonLayer(Color(0x1AFFFFFF)), // белый 10%
+          ButtonLayer(Color(0xFF7d7d7d)), // белый 10%
         ],
-        foregroundColor: Colors.white54,
+        foregroundColor: AppColors.background1,
       ),
     ),
   );

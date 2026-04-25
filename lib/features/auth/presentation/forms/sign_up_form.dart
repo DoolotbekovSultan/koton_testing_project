@@ -14,6 +14,7 @@ import 'package:koton/features/auth/presentation/widgets/checkbox_with_text.dart
 import 'package:koton/features/auth/presentation/widgets/text_fields/app_text_field.dart';
 import 'package:koton/features/auth/presentation/widgets/text_fields/password_field.dart';
 import 'package:koton/features/auth/presentation/widgets/text_fields/phone_input.dart';
+import '../../../../core/di/di.dart';
 import '../../../../core/theme/buttons/app_butoon_variant.dart';
 import '../widgets/custom_calendar.dart';
 import '../widgets/text_fields/app_date_field.dart';
@@ -27,17 +28,49 @@ class SignUpForm extends StatefulWidget {
 }
 
 class _SignUpFormState extends State<SignUpForm> {
-  final TextEditingController _nameController = TextEditingController();
-  final TextEditingController _surnameController = TextEditingController();
+  late final AuthBloc _bloc;
+  late final TextEditingController _nameController;
+  late final TextEditingController _surnameController;
   String? selectedGender;
-  final TextEditingController _emailController = TextEditingController();
-  final TextEditingController _phoneController = TextEditingController();
-  final TextEditingController _dateOfBirthController = TextEditingController();
+  late final TextEditingController _emailController;
+  late final TextEditingController _phoneController;
+  late final TextEditingController _dateOfBirthController;
 
   final LayerLink _dateFieldLink = LayerLink();
 
   bool _showCalendar = false;
   DateTime? _birthDate;
+
+  @override
+  void initState() {
+    super.initState();
+    _bloc = getIt<AuthBloc>();
+
+    _nameController = TextEditingController();
+    _surnameController = TextEditingController();
+    _emailController = TextEditingController();
+    _phoneController = TextEditingController();
+    _dateOfBirthController = TextEditingController();
+
+    _nameController.addListener(_onChanged);
+    _surnameController.addListener(_onChanged);
+    _emailController.addListener(_onChanged);
+    _phoneController.addListener(_onChanged);
+  }
+
+  void _onChanged() {
+    setState(() {});
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _surnameController.dispose();
+    _emailController.dispose();
+    _phoneController.dispose();
+    _dateOfBirthController.dispose();
+    super.dispose();
+  }
 
   void _toggleCalendar() {
     setState(() {
@@ -53,10 +86,23 @@ class _SignUpFormState extends State<SignUpForm> {
     });
   }
 
+  bool get isNotEmptyFields =>
+      _nameController.text.trim().isNotEmpty &&
+          _surnameController.text.trim().isNotEmpty &&
+          selectedGender != null &&
+          _emailController.text.trim().isNotEmpty &&
+          _birthDate != null &&
+          _phoneController.text.trim().isNotEmpty;
+
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<AuthBloc, AuthState>(
+      bloc: _bloc,
       builder: (context, state) {
+        final isLoading = state.maybeMap(
+          loading: (_) => true,
+          orElse: () => false,
+        );
         return Stack(
           children: [
             Padding(
@@ -212,10 +258,12 @@ class _SignUpFormState extends State<SignUpForm> {
                     child: AppButton(
                       label: "Sign up",
                       variant: AppButtonVariant.primary,
-                      isLoading: false,
+                      isLoading: isLoading,
                       size: AppButtonSize.lg,
-                      onPressed: () {
-                        context.read<AuthBloc>().add(
+                      onPressed: isLoading || !isNotEmptyFields
+                          ? null
+                          : () {
+                        _bloc.add(
                           AuthEvent.register(
                             name: _nameController.text,
                             surname: _surnameController.text,
