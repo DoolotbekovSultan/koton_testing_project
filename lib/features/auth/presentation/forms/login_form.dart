@@ -11,7 +11,6 @@ import 'package:koton/core/theme/text_styles/text_style_color_extension.dart';
 import 'package:koton/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:koton/features/auth/presentation/bloc/auth_event.dart';
 import 'package:koton/features/auth/presentation/bloc/auth_state.dart';
-import 'package:koton/features/auth/presentation/widgets/custom_calendar.dart';
 import 'package:koton/features/auth/presentation/widgets/text_fields/password_field.dart';
 import 'package:koton/features/auth/presentation/widgets/text_fields/phone_input.dart';
 import '../../../../core/theme/buttons/app_butoon_variant.dart';
@@ -50,14 +49,18 @@ class _LoginFormState extends State<LoginForm> {
     super.dispose();
   }
 
-  bool get isNotEmptyFields => _phoneController.text.isNotEmpty && _passwordController.text.isNotEmpty;
+  bool get isNotEmptyFields =>
+      _phoneController.text.isNotEmpty && _passwordController.text.isNotEmpty;
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<AuthBloc, AuthState>(
       bloc: _bloc,
       builder: (context, state) {
-        final isLoading = state.maybeMap(loading: (_) => true, orElse: () => false);
+        final isLoading = state.maybeMap(
+          loading: (_) => true,
+          orElse: () => false,
+        );
         return Padding(
           padding: EdgeInsets.symmetric(vertical: 24.h),
           child: Column(
@@ -99,17 +102,17 @@ class _LoginFormState extends State<LoginForm> {
                   onPressed: isLoading || !isNotEmptyFields
                       ? null
                       : () {
-                    _bloc.add(
-                      AuthEvent.login(
-                        phone: _phoneController.text,
-                        password: _passwordController.text,
-                      ),
-                    );
-                  },
+                          _bloc.add(
+                            AuthEvent.login(
+                              phone: _phoneController.text,
+                              password: _passwordController.text,
+                            ),
+                          );
+                        },
                 ),
               ),
-              Gap.h(300),
-              ConsentText()
+              Gap.h(250),
+              ConsentText(),
             ],
           ),
         );
@@ -117,7 +120,6 @@ class _LoginFormState extends State<LoginForm> {
     );
   }
 }
-
 
 class ConsentText extends StatelessWidget {
   const ConsentText({super.key});
@@ -136,13 +138,10 @@ class ConsentText extends StatelessWidget {
           ),
           TextSpan(
             text: 'to the processing of your data.',
-            style: AppTextThemes.notoSans.bodySmall?.withColor(
-              AppColors.blue,
-            ),
+            style: AppTextThemes.notoSans.bodySmall?.withColor(AppColors.blue),
           ),
         ],
       ),
     );
   }
-
 }

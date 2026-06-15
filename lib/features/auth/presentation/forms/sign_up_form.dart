@@ -12,7 +12,6 @@ import 'package:koton/features/auth/presentation/bloc/auth_event.dart';
 import 'package:koton/features/auth/presentation/bloc/auth_state.dart';
 import 'package:koton/features/auth/presentation/widgets/checkbox_with_text.dart';
 import 'package:koton/features/auth/presentation/widgets/text_fields/app_text_field.dart';
-import 'package:koton/features/auth/presentation/widgets/text_fields/password_field.dart';
 import 'package:koton/features/auth/presentation/widgets/text_fields/phone_input.dart';
 import '../../../../core/di/di.dart';
 import '../../../../core/theme/buttons/app_butoon_variant.dart';
